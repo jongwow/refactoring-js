@@ -1,14 +1,19 @@
-import {Invoice, Play, Plays, Performance} from "./types";
+import {Invoice, Play, Plays, Performance, StatementData} from "./types";
 
 export default function statement(invoice: Invoice, plays: Plays) {
-    return renderPlainText(invoice, plays);
+    const statementData: StatementData = {
+        customer: invoice.customer,
+        performances: invoice.performances,
+        plays: plays,
+    }
+    return renderPlainText(statementData);
 }
 
-function renderPlainText(invoice: Invoice, plays: Plays) {
+function renderPlainText(data: StatementData) {
     let totalAmount = 0;
-    let result = `청구 내역 (고객명: ${invoice.customer})\n`;
+    let result = `청구 내역 (고객명: ${data.customer})\n`;
 
-    for (let perf of invoice.performances) {
+    for (let perf of data.performances) {
         result += `${playFor(perf).name}: ${usd(amountFor(perf))} (${perf.audience} 석)\n`;
         totalAmount += amountFor(perf);
     }
@@ -49,7 +54,7 @@ function renderPlainText(invoice: Invoice, plays: Plays) {
     }
 
     function playFor(aPerformance: Performance): Play {
-        return plays[aPerformance.playID]
+        return data.plays[aPerformance.playID]
     }
 
     function usd(aNumber: number): string {
@@ -60,7 +65,7 @@ function renderPlainText(invoice: Invoice, plays: Plays) {
 
     function totalVolumeCredits(): number {
         let volumeCredits = 0;
-        for (let perf of invoice.performances) {
+        for (let perf of data.performances) {
             volumeCredits += volumeCreditFor(perf);
         }
         return volumeCredits;
