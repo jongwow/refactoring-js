@@ -9,11 +9,7 @@ export default function statement(invoice: Invoice, plays: Plays) {
     }).format;
 
     for (let perf of invoice.performances) {
-        volumeCredits += Math.max(perf.audience - 30, 0);
-
-        if ("comedy" === playFor(perf).type) {
-            volumeCredits += Math.floor(perf.audience / 5);
-        }
+        volumeCredits += volumeCreditFor(perf)
 
         result += `${playFor(perf).name}: ${format(amountFor(perf) / 100)} (${perf.audience} 석)\n`;
         totalAmount += amountFor(perf);
@@ -21,6 +17,15 @@ export default function statement(invoice: Invoice, plays: Plays) {
     result += `총액 ${format(totalAmount / 100)}\n`;
     result += `적립 포인트: ${volumeCredits}점\n`;
     return result;
+
+    function volumeCreditFor(perf: Performance): number {
+        let volumeCredit = 0;
+        volumeCredit += Math.max(perf.audience - 30, 0);
+        if ("comedy" === playFor(perf).type) {
+            volumeCredit += Math.floor(perf.audience / 5);
+        }
+        return volumeCredit
+    }
 
     function amountFor(perf: Performance): number {
         let thisAmount = 0;

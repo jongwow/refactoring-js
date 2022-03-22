@@ -2,7 +2,7 @@
 
 1.4
 - [x] amountFor, playFor, 임시변수를 질의함수, 인라인으로 제거
-- [ ] volumeCredit 변수를 질의함수로 바꿈
+- [x] volumeCredit 변수를 질의함수로 바꿈
 - [ ] 읽기 변하게 매개변수명, 내부 변수명 개명
 - [ ] format 변수를 질의함수로 변경
 - [ ] totalVolumeCredits 변수를 제거한다. 
